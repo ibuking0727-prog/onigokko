@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>10倍速鬼ごっこ</title>
+<style>
+body {
+  margin: 0;
+  overflow: hidden;
+  background: black;
+}
+#player {
+  width: 40px;
+  height: 40px;
+  background: cyan;
+  position: absolute;
+}
+#enemy {
+  width: 40px;
+  height: 40px;
+  background: red;
+  position: absolute;
+}
+</style>
+</head>
+<body>
+
+<div id="player"></div>
+<div id="enemy"></div>
+
+<script>
+const player = document.getElementById("player");
+const enemy = document.getElementById("enemy");
+
+let px = 100;
+let py = 100;
+let ex = 300;
+let ey = 200;
+
+let speed = 5;
+let enemySpeed = 50; // 10倍速！
+
+document.addEventListener("keydown", (e) => {
+  if (e.key === "ArrowUp") py -= speed;
+  if (e.key === "ArrowDown") py += speed;
+  if (e.key === "ArrowLeft") px -= speed;
+  if (e.key === "ArrowRight") px += speed;
+});
+
+function gameLoop() {
+  let dx = px - ex;
+  let dy = py - ey;
+  let dist = Math.sqrt(dx*dx + dy*dy);
+
+  if (dist > 1) {
+    ex += (dx/dist) * enemySpeed;
+    ey += (dy/dist) * enemySpeed;
+  }
+
+  if (Math.abs(px - ex) < 40 && Math.abs(py - ey) < 40) {
+    alert("捕まった！");
+    location.reload();
+  }
+
+  player.style.left = px + "px";
+  player.style.top = py + "px";
+  enemy.style.left = ex + "px";
+  enemy.style.top = ey + "px";
+
+  requestAnimationFrame(gameLoop);
+}
+
+gameLoop();
+</script>
+
+</body>
+</html>
